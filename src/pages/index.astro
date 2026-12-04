@@ -1,0 +1,14 @@
+---
+// Coming soon page, served at / in both dev and production.
+// Head (fonts + styles + meta) and body (markup + inline scripts) are the
+// exact bytes of the original standalone page, injected via set:html so Astro
+// doesn't transform them. The <html class="va"> wrapper is preserved because
+// the page's CSS is scoped to it.
+import interimHead from "../content/interim-head.html?raw";
+import interimBody from "../content/interim-body.html?raw";
+---
+
+<html lang="en" class="va">
+  <head><Fragment set:html={interimHead} /></head>
+  <body><Fragment set:html={interimBody} /></body>
+</html>

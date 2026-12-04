@@ -1,0 +1,19 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+// Version D — shown in the compare toggle as "B". Lives at /b.
+import homepageMarkup from "../content/homepage-d.html?raw";
+import siteScript from "../scripts/site.js?raw";
+---
+
+<BaseLayout
+  title="RoleLens Homepage"
+  dataV="d"
+  bodyClass="v4 v6 v7 v8 v11 v12 vb vd"
+>
+  <link slot="head" rel="stylesheet" href="/site.css" />
+
+  <Fragment set:html={homepageMarkup} />
+
+  <script is:inline set:html={siteScript} />
+</BaseLayout>

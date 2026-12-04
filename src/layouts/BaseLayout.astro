@@ -1,0 +1,52 @@
+---
+export interface Props {
+  title: string;
+  description?: string;
+  /** Value for <html data-v>, e.g. "d" for the version-D theme. */
+  dataV?: string;
+  /** Class string applied to <body> (drives version-scoped CSS). */
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = "RoleLens — define the role, evaluate the evidence, decide with confidence.",
+  dataV,
+  bodyClass,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-v={dataV}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <slot />
+
+    <!-- Version compare toggle: maps the A / B buttons to their routes.
+         (A = /a, B = version D = /b). The per-page markup already sets the
+         correct aria-pressed state, so a plain navigation is enough. -->
+    <script is:inline>
+      document.addEventListener(
+        "click",
+        function (e) {
+          var b = e.target.closest && e.target.closest("[data-ab]");
+          if (!b) return;
+          e.preventDefault();
+          e.stopPropagation();
+          var dest = b.getAttribute("data-ab") === "a" ? "/a" : "/b";
+          if (location.pathname.replace(/\/$/, "") !== dest) {
+            location.href = dest;
+          }
+        },
+        true,
+      );
+    </script>
+  </body>
+</html>
