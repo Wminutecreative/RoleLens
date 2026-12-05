@@ -37,7 +37,7 @@ function doPost(e) {
       d.message, d.consent, d.source
     ]);
     MailApp.sendEmail({
-      to: 'kartik@minutecreative.com',           // testing — change to contact@rolelens.in once confirmed
+      to: 'contact@rolelens.in',           // testing — change to contact@rolelens.in once confirmed
       subject: 'New RoleLens enquiry — ' + (d.name || ''),
       replyTo: d.email || '',
       body: [
@@ -80,8 +80,8 @@ Rebuild and deploy. Until the URL is set, the form just shows the "Thank you"
 screen without sending (so the live page never errors).
 
 ## 5. Go live
-Change the `to:` address in the Apps Script from `kartik@minutecreative.com` to
-`contact@rolelens.in`, and in the site swap `kartik@minutecreative.com` back to
+Change the `to:` address in the Apps Script from `contact@rolelens.in` to
+`contact@rolelens.in`, and in the site swap `contact@rolelens.in` back to
 `contact@rolelens.in` (the "Prefer email?" link and the error message). Because
 the sheet and script already live in the client's account, no further handover
 is needed — it's theirs.
