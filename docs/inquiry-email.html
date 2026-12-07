@@ -1,0 +1,70 @@
+<!--
+  RoleLens — new-inquiry notification email.
+  Paste this whole block into Power Automate → "Send an email (V2)" → Body,
+  with the editor in Code view (< >). Replace the @{...} tokens with the matching
+  dynamic fields from the "Parse JSON" step (name, organization, email, etc.).
+  Table-based + inline styles so it renders in Outlook, Gmail and Apple Mail.
+-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0;padding:0;background:#F3F6F1;">
+  <tr>
+    <td align="center" style="padding:28px 16px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:100%;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #C9DDCB;font-family:'Segoe UI',Arial,Helvetica,sans-serif;">
+
+        <!-- header -->
+        <tr>
+          <td style="background:#10261F;padding:24px 28px;">
+            <span style="display:inline-block;font-size:20px;font-weight:700;color:#CFEBDD;letter-spacing:.2px;">RoleLens</span>
+            <span style="display:inline-block;float:right;font-size:12px;color:#74CB85;padding-top:6px;">New inquiry</span>
+          </td>
+        </tr>
+
+        <!-- intro -->
+        <tr>
+          <td style="padding:28px 28px 8px;">
+            <p style="margin:0 0 4px;font-size:18px;font-weight:600;color:#10261F;">You have a new inquiry</p>
+            <p style="margin:0;font-size:14px;line-height:1.5;color:#4a5a52;">Submitted through the RoleLens website contact form.</p>
+          </td>
+        </tr>
+
+        <!-- details table -->
+        <tr>
+          <td style="padding:16px 28px 8px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;color:#10261F;border-collapse:collapse;">
+              <tr><td style="padding:10px 0;width:150px;color:#6b7a72;border-bottom:1px solid #eef2ee;">Name</td><td style="padding:10px 0;border-bottom:1px solid #eef2ee;font-weight:600;">@{body('Parse_JSON')?['name']}</td></tr>
+              <tr><td style="padding:10px 0;color:#6b7a72;border-bottom:1px solid #eef2ee;">Organization</td><td style="padding:10px 0;border-bottom:1px solid #eef2ee;">@{body('Parse_JSON')?['organization']}</td></tr>
+              <tr><td style="padding:10px 0;color:#6b7a72;border-bottom:1px solid #eef2ee;">Email</td><td style="padding:10px 0;border-bottom:1px solid #eef2ee;"><a href="mailto:@{body('Parse_JSON')?['email']}" style="color:#0F5E5B;text-decoration:none;">@{body('Parse_JSON')?['email']}</a></td></tr>
+              <tr><td style="padding:10px 0;color:#6b7a72;border-bottom:1px solid #eef2ee;">Designation</td><td style="padding:10px 0;border-bottom:1px solid #eef2ee;">@{body('Parse_JSON')?['designation']}</td></tr>
+              <tr><td style="padding:10px 0;color:#6b7a72;border-bottom:1px solid #eef2ee;">Phone</td><td style="padding:10px 0;border-bottom:1px solid #eef2ee;">@{body('Parse_JSON')?['countryCode']} @{body('Parse_JSON')?['phone']}</td></tr>
+              <tr><td style="padding:10px 0;color:#6b7a72;border-bottom:1px solid #eef2ee;">Interested in</td><td style="padding:10px 0;border-bottom:1px solid #eef2ee;">@{body('Parse_JSON')?['interest']}</td></tr>
+              <tr><td style="padding:10px 0;color:#6b7a72;border-bottom:1px solid #eef2ee;">Other detail</td><td style="padding:10px 0;border-bottom:1px solid #eef2ee;">@{body('Parse_JSON')?['otherDetail']}</td></tr>
+              <tr><td style="padding:10px 0;color:#6b7a72;border-bottom:1px solid #eef2ee;">Role to discuss</td><td style="padding:10px 0;border-bottom:1px solid #eef2ee;">@{body('Parse_JSON')?['roleToDiscuss']}</td></tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- message -->
+        <tr>
+          <td style="padding:8px 28px 4px;">
+            <p style="margin:0 0 6px;font-size:13px;color:#6b7a72;">Message</p>
+            <div style="background:#F3F6F1;border:1px solid #CFEBDD;border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.6;color:#10261F;">@{body('Parse_JSON')?['message']}</div>
+          </td>
+        </tr>
+
+        <!-- reply button -->
+        <tr>
+          <td style="padding:20px 28px 8px;">
+            <a href="mailto:@{body('Parse_JSON')?['email']}" style="display:inline-block;background:#0F5E5B;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:12px 22px;border-radius:999px;">Reply to @{body('Parse_JSON')?['name']}</a>
+          </td>
+        </tr>
+
+        <!-- footer -->
+        <tr>
+          <td style="padding:16px 28px 26px;">
+            <p style="margin:0;font-size:12px;color:#9aa89f;">Consent given: @{body('Parse_JSON')?['consent']} &nbsp;·&nbsp; Submitted: @{body('Parse_JSON')?['submittedAt']} &nbsp;·&nbsp; Source: @{body('Parse_JSON')?['source']}</p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>

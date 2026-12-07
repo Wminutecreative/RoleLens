@@ -7,6 +7,7 @@ Routes:
 - `/` → the **coming soon** page
 - `/a` → **version A** (same as the live `#a`)
 - `/b` → **version D** (the full homepage; shown as "B" in the compare toggle)
+- `/privacy` → the **Privacy Notice** (opened from the contact form's consent line)
 
 ## Getting started
 

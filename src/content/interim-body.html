@@ -661,7 +661,7 @@
     <aside class="cmsd">
       <div>
         <h2 id="cmT">Talk to RoleLens</h2>
-        <p class="cmlead">We&rsquo;d love to hear from you if you&rsquo;re :</p>
+        <p class="cmlead">We&rsquo;d love to hear from you if you&rsquo;re:</p>
         <ul class="cmpts">
           <li>
             <svg viewBox="33.2 -.5 17.5 18.2" aria-hidden="true">
@@ -675,7 +675,7 @@
               <path
                 d="M50.23,8.61l-8.27,8.61-8.27-8.61L41.96,0l8.27,8.61Z"
               /></svg
-            >Joining our Design Partner Programme
+            >Joining our Design Partner Program
           </li>
           <li>
             <svg viewBox="33.2 -.5 17.5 18.2" aria-hidden="true">
@@ -688,7 +688,7 @@
       </div>
       <p class="cmmail">
         Prefer email?
-        <a href="mailto:contact@rolelens.in">contact@rolelens.in</a>
+        <a href="mailto:inquiries@rolelens.in">inquiries@rolelens.in</a>
       </p>
     </aside>
     <div class="cmmain">
@@ -794,7 +794,7 @@
           </div>
         </fieldset>
         <fieldset class="cms2" hidden>
-          <legend class="cmlg"><small>Step 2 of 2</small>Your enquiry</legend>
+          <legend class="cmlg"><small>Step 2 of 2</small>Your inquiry</legend>
           <div class="cmg">
             <div class="fl fw fls">
               <select
@@ -804,12 +804,12 @@
                 required
               >
                 <option value="" selected disabled></option>
-                <option>Exploring RoleLens for my organisation</option>
-                <option>Joining the Design Partner Programme</option>
+                <option>Exploring RoleLens for my organization</option>
+                <option>Joining the Design Partner Program</option>
                 <option>Investment opportunities</option>
                 <option>Strategic partnerships and collaborations</option>
                 <option>Careers at RoleLens</option>
-                <option>Other enquiries</option></select
+                <option>Other inquiries</option></select
               ><span>I&rsquo;m interested in <b>*</b></span>
             </div>
             <label class="fl fw cmother" hidden
@@ -819,7 +819,7 @@
                 placeholder=" "
                 required
                 disabled
-              /><span>Please specify your enquiry <b>*</b></span></label
+              /><span>Please specify your inquiry <b>*</b></span></label
             >
             <label class="fl fw cmrole" hidden
               ><input name="hire" type="text" placeholder=" " /><span
@@ -831,16 +831,11 @@
               ><span>Tell us a little about your requirements</span></label
             >
           </div>
-          <label class="ck"
-            ><input type="checkbox" name="consent" required /><i
-              aria-hidden="true"
-              ><svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3.5 8.5l3 3 6-7" /></svg></i
-            ><span
-              >I acknowledge the Privacy Notice and agree to be contacted about
-              my&nbsp;enquiry.&nbsp;<b>*</b></span
-            ></label
-          >
+          <p class="ckn">
+            We will use your personal information solely to respond to your
+            inquiry. Our <span class="ck-pn">Privacy&nbsp;Notice</span> explains how we
+            handle your data and how you can exercise your privacy&nbsp;rights.
+          </p>
           <p class="cme" role="alert" hidden>
             Please complete the fields marked *.
           </p>
@@ -933,7 +928,7 @@
                   />
                 </g>
                 <text x="130" y="100" text-anchor="middle" class="tyct">
-                  Enquiry received
+                  Inquiry received
                 </text>
                 <rect
                   x="92"
@@ -990,7 +985,7 @@
         </div>
         <h3 class="cmokt" tabindex="-1">Thank you.</h3>
         <p class="cmokp">
-          We&rsquo;ve received your enquiry. Our team will get back to you
+          We&rsquo;ve received your inquiry. Our team will get back to you
           within two working days.
         </p>
         <button type="button" class="cmb" data-close>Back to site</button>
@@ -1011,10 +1006,10 @@
       dm = d.querySelector("[data-demo]"),
       last = null;
     var ROLE = [
-      "Exploring RoleLens for my organisation",
-      "Joining the Design Partner Programme",
+      "Exploring RoleLens for my organization",
+      "Joining the Design Partner Program",
       "Careers at RoleLens",
-      "Other enquiries",
+      "Other inquiries",
     ];
     function step(n) {
       s1.hidden = n !== 1;
@@ -1102,7 +1097,7 @@
     f.elements.topic.addEventListener("change", function () {
       var v = this.value;
       rr.hidden = ROLE.indexOf(v) < 0;
-      var o = v === "Other enquiries";
+      var o = v === "Other inquiries";
       ot.hidden = !o;
       ot.querySelector("input").disabled = !o;
     });
@@ -1122,6 +1117,7 @@
       var w = d.querySelector(".cmdemos");
       if (w) w.hidden = true;
       ok.querySelector(".cmokt").focus();
+      clearProgress();
       burst();
     }
     function burst() {
@@ -1200,7 +1196,7 @@
         return;
       }
       var ENDPOINT =
-        ""; /* <<< paste your Google Apps Script Web App URL here */
+        "https://script.google.com/macros/s/AKfycbwoZ4EgZpZggpkZHbiHsUtF5I6LCi2Msf0L_ZecrgHoEZOuKQsK3kRtxvBIrCYDi2NwIg/exec"; /* Google Apps Script Web App (see docs/contact-form-setup-google-sheet.md) */
       if (!ENDPOINT) {
         done();
         return;
@@ -1222,7 +1218,7 @@
         otherDetail: val("other"),
         roleToDiscuss: val("hire"),
         message: val("msg"),
-        consent: !!(f.elements.consent && f.elements.consent.checked),
+        consent: true,
         submittedAt: new Date().toISOString(),
         source: "rolelens-coming-soon",
       };
@@ -1241,7 +1237,7 @@
           if (se) {
             se.hidden = false;
             se.textContent =
-              "Sorry — we could not send your enquiry. Please email contact@rolelens.in.";
+              "Sorry — we could not send your inquiry. Please email inquiries@rolelens.in.";
           }
         });
     });
@@ -1438,6 +1434,60 @@
       s.addEventListener("change", paint);
       paint();
     });
+
+    /* Persist in-progress inquiry so opening the Privacy Notice (new tab) and
+       returning to the site via the logo keeps the form exactly where it was. */
+    var LS = "rl_contact_v1",
+      SAVE_KEYS = [
+        "name",
+        "org",
+        "email",
+        "role",
+        "cc",
+        "phone",
+        "topic",
+        "other",
+        "hire",
+        "msg",
+      ];
+    function saveProgress() {
+      if (!d.open) return;
+      try {
+        var data = { open: true, step: s2.hidden ? 1 : 2, v: {} };
+        SAVE_KEYS.forEach(function (k) {
+          if (f.elements[k]) data.v[k] = f.elements[k].value;
+        });
+        localStorage.setItem(LS, JSON.stringify(data));
+      } catch (e) {}
+    }
+    function clearProgress() {
+      try {
+        localStorage.removeItem(LS);
+      } catch (e) {}
+    }
+    f.addEventListener("input", saveProgress);
+    f.addEventListener("change", saveProgress);
+    f.querySelector(".cmnext").addEventListener("click", saveProgress);
+    f.querySelector(".cmback").addEventListener("click", saveProgress);
+    d.addEventListener("close", clearProgress);
+    try {
+      var saved = JSON.parse(localStorage.getItem(LS) || "null");
+      if (saved && saved.open) {
+        SAVE_KEYS.forEach(function (k) {
+          if (f.elements[k] && saved.v && saved.v[k] != null)
+            f.elements[k].value = saved.v[k];
+        });
+        if (f.elements.cc)
+          f.elements.cc.dispatchEvent(new Event("change", { bubbles: true }));
+        if (f.elements.topic)
+          f.elements.topic.dispatchEvent(
+            new Event("change", { bubbles: true })
+          );
+        open();
+        step(saved.step === 2 ? 2 : 1);
+        saveProgress();
+      }
+    } catch (e) {}
   })();
 </script>
 <script>
@@ -1459,9 +1509,8 @@
         if (f.elements[k]) f.elements[k].value = v[k];
       });
       var t = f.elements.topic;
-      t.value = "Exploring RoleLens for my organisation";
+      t.value = "Exploring RoleLens for my organization";
       t.dispatchEvent(new Event("change", { bubbles: true }));
-      f.elements.consent.checked = true;
       [].forEach.call(f.querySelectorAll(".bad"), function (e) {
         e.classList.remove("bad");
       });
