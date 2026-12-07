@@ -997,6 +997,10 @@
   (function () {
     var d = document.getElementById("contact");
     if (!d) return;
+    /* Form hidden for now: contact triggers open an email instead of the dialog.
+       Set FORM_DISABLED back to false to re-enable the in-page form. */
+    var FORM_DISABLED = true,
+      CONTACT_EMAIL = "inquiries@rolelens.in";
     var f = d.querySelector(".cmf"),
       ok = d.querySelector(".cmok"),
       s1 = f.querySelector(".cms1"),
@@ -1021,6 +1025,11 @@
         }, 40);
     }
     function open() {
+      if (FORM_DISABLED) {
+        window.location.href =
+          "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("RoleLens inquiry");
+        return;
+      }
       last = document.activeElement;
       f.hidden = false;
       ok.hidden = true;
@@ -1472,7 +1481,7 @@
     d.addEventListener("close", clearProgress);
     try {
       var saved = JSON.parse(localStorage.getItem(LS) || "null");
-      if (saved && saved.open) {
+      if (!FORM_DISABLED && saved && saved.open) {
         SAVE_KEYS.forEach(function (k) {
           if (f.elements[k] && saved.v && saved.v[k] != null)
             f.elements[k].value = saved.v[k];

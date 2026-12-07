@@ -4,10 +4,18 @@ The RoleLens homepage, built with [Astro](https://astro.build).
 
 Routes:
 
-- `/` → the **coming soon** page
-- `/a` → **version A** (same as the live `#a`)
-- `/b` → **version D** (the full homepage; shown as "B" in the compare toggle)
-- `/privacy` → the **Privacy Notice** (opened from the contact form's consent line)
+- `/` → the **coming soon** page (the only route published right now)
+
+Temporarily hidden (files kept, routes not built):
+
+- **version A** and **version D** homepages — moved to `src/pages/_hidden/`
+  (`_`-prefixed folders are ignored by Astro). Move them back into `src/pages/`
+  to republish `/a` and `/b`.
+- **Privacy Notice** — `src/content/privacy-{head,body}.html` are kept; recreate
+  `src/pages/privacy.astro` to republish `/privacy`.
+- **Contact form** — the in-page form is hidden; "Contact us" opens an email to
+  `inquiries@rolelens.in`. Set `FORM_DISABLED = false` in
+  `src/content/interim-body.html` to bring the form back.
 
 ## Getting started
 
