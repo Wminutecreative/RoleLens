@@ -1,0 +1,73 @@
+---
+// Review hub: one URL with a dropdown for the presentation, sections and graphic pages.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>RoleLens · Review</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style is:global>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      display: flex; flex-direction: column;
+      font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f4f4f2; color: #111;
+    }
+    .bar {
+      flex: 0 0 auto; display: flex; align-items: center; gap: 12px;
+      padding: 10px 16px; background: #111; color: #fff;
+    }
+    .bar strong { font-weight: 600; letter-spacing: .01em; }
+    .bar label { margin-left: auto; opacity: .7; }
+    .bar select {
+      font: inherit; padding: 6px 32px 6px 10px; border-radius: 6px;
+      border: 1px solid #444; background: #1d1d1d; color: #fff; cursor: pointer;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, #fff 50%),
+                        linear-gradient(135deg, #fff 50%, transparent 50%);
+      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+      background-size: 5px 5px; background-repeat: no-repeat;
+    }
+    .bar a { color: #fff; opacity: .7; text-decoration: none; white-space: nowrap; }
+    .bar a:hover { opacity: 1; }
+    iframe { flex: 1 1 auto; width: 100%; border: 0; background: #fff; }
+    @media (max-width: 560px) { .bar label, .bar a { display: none; } .bar select { margin-left: auto; } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <strong>RoleLens</strong>
+    <label for="page">View</label>
+    <select id="page" aria-label="Choose a page">
+      <option value="presentation">Client presentation deck</option>
+      <option value="sections">Homepage sections</option>
+      <option value="graphic">Missing-middle graphic</option>
+    </select>
+    <a id="open" href="/presentation/index.html" target="_blank" rel="noopener">Open in new tab ↗</a>
+  </div>
+  <iframe id="frame" title="RoleLens page" src="about:blank"></iframe>
+
+  <script is:inline>
+    var pages = ["presentation", "sections", "graphic"];
+    var select = document.getElementById("page");
+    var frame = document.getElementById("frame");
+    var open = document.getElementById("open");
+
+    function show(name) {
+      if (pages.indexOf(name) === -1) name = pages[0];
+      select.value = name;
+      frame.src = "/" + name + "/index.html";
+      open.href = "/" + name + "/index.html";
+      if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+    }
+
+    select.addEventListener("change", function () { show(select.value); });
+    window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+    show(location.hash.slice(1));
+  </script>
+</body>
+</html>
